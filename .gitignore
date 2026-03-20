@@ -1,0 +1,4 @@
+.context
+node_modules
+dist
+*.zip

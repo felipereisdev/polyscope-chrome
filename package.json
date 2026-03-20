@@ -1,0 +1,27 @@
+{
+  "name": "polyscope-chrome",
+  "version": "0.1.0",
+  "description": "Polyscope Chrome Extension",
+  "type": "module",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:chrome-extension": "npm run build --prefix packages/chrome-extension",
+    "package:chrome-extension": "npm run package --prefix packages/chrome-extension"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@polyscope/sdk": "^0.1.0"
+  }
+}

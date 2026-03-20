@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Polyscope",
+  "description": "Polyscope browser companion — connect your preview tabs to workspaces",
+  "version": "0.1.0",
+  "permissions": ["storage", "activeTab", "tabs", "contextMenus"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Polyscope — click to turn in-page tools on or off"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "commands": {
+    "activate-picker": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Activate element picker"
+    }
+  }
+}
